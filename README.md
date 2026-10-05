@@ -18,9 +18,7 @@ This repository contains all the data and related scripts for the [paper]().
 
 All mass spectrometry proteomics data (Thermo .RAW data) were deposited to the ProteomeXchange Consortium through the PRIDE partner repository with identifier PXD080505. Details on the acquisition method can be found on the Methods section of the paper.
 
-Protein intensity matrixes generated with both FragPipe [[1](https://doi.org/10.1038/nmeth.4256)] and a suite of in-house pipelines (GFY‐Core Version 3.8, Harvard University), as well as all the related metadata to perform the analyses can be found in the corresponding subdirectories of [data](data). On the other hand, all the results saved as .rds files as a result of running the different scripts can be found in [results](data/results). Some of these files are called several times throughout the analysis.
-
-All proteomic analyses were conducted in R (v4.6.0) and RStudio (v2026.5.0.218). Key packages included dplyr (v1.2.1) and tidyr (v1.3.2) for data manipulation, and edgeR (v4.10.0) and limma (v3.67.3) for normalization and data modeling, respectively. Additional Bioconductor packages included clusterProfiler (v4.20.0) and org.Mm.eg.db (v3.23.0) for enrichment analysis, UniProt.ws (v2.52.0) and cleaver (v1.50.0) for in silico protein digestion, gprofiler2 (v0.2.3), orthogene (v1.18.1) and homologene (v1.4.68) for ortholog translation; and ggplot2 (v4.0.3), factoextra (v2.0.0), PCAtools (v2.24.0), ggrepel (v0.9.8), ggpmisc (v0.7.0), ggvenn (v0.1.19), and complexHeatmap (v2.28.0) for data visualization. 
+Protein intensity matrixes generated with both FragPipe [[1](https://doi.org/10.1038/nmeth.4256)] and a suite of in-house pipelines (GFY‐Core Version 3.8, Harvard University), as well as all the related metadata to perform the analyses can be found Zenodo, in the corresponding subdirectories of [data](data). On the other hand, all the results saved as .rds files as a result of running the different scripts can be found in [results](data/results), also in Zenodo. Some of these files are called several times throughout the analysis.
 
 Extra functions used for handling proteomic data were developed in-house and can be found at: https://github.com/patmartinezb/auxprot.
 
@@ -85,7 +83,7 @@ Code for making main and supplementary figures not listed above can be found in 
   * Figure 5A: [ypel5_xlms](R/ypel5_xlms.R) and [overlap_tmt_xl_addback](R/overlap_tmt_xl_addback.R)
   * Supp. figure 2I: [larp_argonaute_heatmap](R/larp_argonaute_heatmap.R)
   * Supp. figures 9A and B: [overlap_ube2o](R/overlap_ube2o.R)
-  * [spermatogenesis_barplot](R/spermatogenesis_barplot.R)
+  * Supp. figure 9C: [spermatogenesis_barplot](R/spermatogenesis_barplot.R)
 
 
 ### References
