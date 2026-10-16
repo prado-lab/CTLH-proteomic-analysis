@@ -8,6 +8,7 @@ library(ggplot2)
 library(ggvenn)
 library(auxprot)
 library(ComplexHeatmap)
+library(dendextend)
 
 
 # Load data ----
@@ -152,24 +153,24 @@ p <- PCAtools::pca(df_pca, meta, removeVar = 0.1)
 
 
 PCAtools::screeplot(p, axisLabSize = 10, titleLabSize = 12,
-          borderWidth = 1.5,
-          title = "Varianza explicada por PC")
+                    borderWidth = 1.5,
+                    title = "Varianza explicada por PC")
 
 (fig4h <- PCAtools::biplot(p, 
-       x = 'PC1', y = 'PC2',
-       colby = 'Condition',   
-       colkey = ggsci::pal_npg("nrc")(8),
-       colLegendTitle = 'Samples',
-       pointSize = 3.5,             
-       alpha = 0.7,
-       labSize = 3.5,
-       legendPosition = 'right',
-       legendIconSize = 4.0,
-       legendLabSize = 10) +
-  theme(legend.position = "bottom") +
-  ggplot2::theme_classic() +
-  geom_hline(yintercept = 0, linetype = 2) +
-  geom_vline(xintercept = 0, linetype = 2))
+                           x = 'PC1', y = 'PC2',
+                           colby = 'Condition',   
+                           colkey = ggsci::pal_npg("nrc")(8),
+                           colLegendTitle = 'Samples',
+                           pointSize = 3.5,             
+                           alpha = 0.7,
+                           labSize = 3.5,
+                           legendPosition = 'right',
+                           legendIconSize = 4.0,
+                           legendLabSize = 10) +
+    theme(legend.position = "bottom") +
+    ggplot2::theme_classic() +
+    geom_hline(yintercept = 0, linetype = 2) +
+    geom_vline(xintercept = 0, linetype = 2))
 
 
 # ggsave(filename = "paper_figures/Fig4H_ypel5_mutants_add_back_pca.svg",
@@ -177,6 +178,49 @@ PCAtools::screeplot(p, axisLabSize = 10, titleLabSize = 12,
 #        width = 9,
 #        height = 7)
 
+
+# Dendrogram
+
+x <- t(as.matrix(df_pca))
+rownames(x) <- gsub("_sum", "", rownames(x))
+
+# Replicate same filtering (removing the lowest-variance 10% of proteins) and standardizing as in the PCA
+keep <- apply(x, 2, var, na.rm = TRUE) > 0
+x <- x[, keep, drop = FALSE]
+
+vars <- apply(x, 2, var, na.rm = TRUE)
+x <- x[, vars >= quantile(vars, 0.1), drop = FALSE]
+
+x_scaled <- scale(x, center = TRUE, scale = FALSE)
+
+# Cluster samples using Euclidean distance and complete method, as in heatmaps
+hc <- hclust(dist(x_scaled), method = "complete")
+
+
+# Plot dendrogram
+
+dend_colors <- c("#E64B35", "#4DBBD5", "#00A087")
+
+dend <- hc %>%
+  as.dendrogram() %>% 
+  set("branches_k_color", k = 3, value = dend_colors) %>% 
+  set("branches_lwd", 2)
+
+# svg("paper_figures/FigS8X_yepl5_addback_mut_dendrogram.svg", width = 5, height = 5)
+
+par(mar = c(2.5, .5, 1.5, 12))  # bottom, left, top, right
+
+plot(dend, horiz = TRUE, cex = 1)
+
+rect.dendrogram(dend,
+                k = 3,
+                horiz = TRUE,
+                # border = dend_colors,
+                border = "grey40",
+                lty = 5,
+                lwd = 1.5)
+
+# dev.off()
 
 
 # Inference vs MKLN1 ----
@@ -237,9 +281,14 @@ ov_d_i <- list("WDR26-YPEL5 WT" = df_limma2$`Wdr26_ypel5-Mkln1`$gene_symbol[(df_
 
 
 
-ggvenn(ov_d_i,
-       fill_color = c("#3C5488FF", "#F39B7FFF", "#91D1C2FF"))
+(fig_ov_ypel5_mut <- ggvenn(ov_d_i,
+                            fill_color = c("#3C5488FF", "#F39B7FFF", "#91D1C2FF")))
 
+
+# ggsave(filename = "paper_figures/FigS8H_ypel5_addback_mut_overlap_fdr_50up.svg",
+#        plot = fig_ov_ypel5_mut,
+#        width = 7,
+#        height = 7)
 
 # Heatmap mutants ----
 
@@ -280,7 +329,7 @@ df_heat_num <- select(df_heat, where(is.numeric))
 
 mat_heat <- t(apply(df_heat_num, 1, cal_z_score, simplify = T))
 
-rownames(mat_heat) <- df_heat$gene_symbol
+rownames(mat_heat) <- toupper(df_heat$gene_symbol)
 
 
 # Plot dendrogram
