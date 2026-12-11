@@ -1,6 +1,8 @@
 
 # Proteomic analysis for 'Programmed elimination of RNA-regulatory systems during erythroid differentiation', by Prado et al.
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25096368.svg)](https://doi.org/10.5281/zenodo.25096368)
+
 This repository contains all the data and related scripts for the [paper]().
 
 ### Table of contents
@@ -56,7 +58,7 @@ This project uses [`renv`](https://rstudio.github.io/renv/) to manage R package 
 
 ### Data
 
-Protein intensity matrixes generated with both FragPipe [[1](https://doi.org/10.1038/nmeth.4256)] and a suite of in-house pipelines (GFY‐Core Version 3.8, Harvard University), as well as all the related metadata to perform the analyses can be found on [Zenodo](), in the corresponding subdirectories of `data`. Additionally, all the results saved as .rds files as a result of running the different scripts can be found in `data/results`, also on Zenodo. Some of these files are called several times throughout the analysis.
+Protein intensity matrixes generated with both FragPipe [[1](https://doi.org/10.1038/nmeth.4256)] and a suite of in-house pipelines (GFY‐Core Version 3.8, Harvard University), as well as all the related metadata to perform the analyses can be found on [Zenodo](https://doi.org/10.5281/zenodo.25096368), in the corresponding subdirectories of `data`. Additionally, all the results saved as .rds files as a result of running the different scripts can be found in `data/results`, also on Zenodo. Some of these files are called several times throughout the analysis.
 
 The Zenodo archive also contains a copy of the repository files and scripts. **Use GitHub for the latest code and Zenodo as the source of the data.**
 
