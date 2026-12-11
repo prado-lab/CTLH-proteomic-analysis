@@ -198,6 +198,3 @@ ego_mf <- clusterProfiler::enrichGO(gene = unique(ids_entrezid$ENTREZID),
 to_exp <- list(CC = ego_cc@result,
                MF = ego_mf@result,
                BP = ego_bp@result)
-
-# openxlsx::write.xlsx(to_exp, "20260427_XL_ypel5_enrich_50.xlsx")
-

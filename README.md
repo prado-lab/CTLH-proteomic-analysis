@@ -5,20 +5,60 @@ This repository contains all the data and related scripts for the [paper]().
 
 ### Table of contents
 
+- [Installation and setup](#installation-and-setup)
 - [Data](#data)
 - [Methods](#methods)
   * [TMT analysis of sorted blood reticulocytes](#tmt-analysis-of-sorted-blood-reticulocytes)
   * [CTLH size exclusion analysis](#ctlh-size-exclusion-analysis)
+  * [Crosslinking-IP of CTLH complexes](#crosslinking-ip-of-ctlh-complexes)
   * [Add backs, including Ypel5 mutants](#add-backs-including-Ypel5-mutants)
   * [Supplementary figures](#supplementary-figures)
+- [Figure preparation](#figure-preparation)
 - [References](#references)
+
+### Installation and setup
+
+#### Requirements
+
+* R (version 4.6.0 or later recommended)
+* RStudio (recommended, but not required)
+* Git (recommended for working with the repository)
+
+#### Installation
+
+This project uses [`renv`](https://rstudio.github.io/renv/) to manage R package dependencies. Follow the steps to be able to run the scripts as intended:
+
+1. Clone the repository either by downloading if from GitHub or using the terminal:
+
+   ```bash
+   git clone https://github.com/prado-lab/CTLH-proteomic-analysis.git
+   ```
+2. Download the data (folder `data`) from Zenodo (see the [Data](#data) section below on how to access it), and place it in the root directory of this repository.
+
+3. Open the `.Rproj` file in RStudio.
+
+4. Install `renv` if necessary:
+
+   ```r
+   install.packages("renv")
+   ```
+
+5. Restore the project dependencies using the versions specified in `renv.lock`:
+
+   ```r
+   renv::restore()
+   ```
+
+6. Once installation is complete, run the analysis scripts.
+
+**Note:** Please do not modify `renv.lock` unless you intend to update the project's dependencies.
 
 
 ### Data
 
-All mass spectrometry proteomics data (Thermo .RAW data) were deposited to the ProteomeXchange Consortium through the PRIDE partner repository with identifier PXD080505. Details on the acquisition method can be found on the Methods section of the paper.
+Protein intensity matrixes generated with both FragPipe [[1](https://doi.org/10.1038/nmeth.4256)] and a suite of in-house pipelines (GFY‐Core Version 3.8, Harvard University), as well as all the related metadata to perform the analyses can be found on [Zenodo](), in the corresponding subdirectories of `data`. Additionally, all the results saved as .rds files as a result of running the different scripts can be found in `data/results`, also on Zenodo. Some of these files are called several times throughout the analysis.
 
-Protein intensity matrixes generated with both FragPipe [[1](https://doi.org/10.1038/nmeth.4256)] and a suite of in-house pipelines (GFY‐Core Version 3.8, Harvard University), as well as all the related metadata to perform the analyses can be found Zenodo, in the corresponding subdirectories of [data](data). On the other hand, all the results saved as .rds files as a result of running the different scripts can be found in [results](data/results), also in Zenodo. Some of these files are called several times throughout the analysis.
+The Zenodo archive also contains a copy of the repository files and scripts. **Use GitHub for the latest code and Zenodo as the source of the data.**
 
 Extra functions used for handling proteomic data were developed in-house and can be found at: https://github.com/patmartinezb/auxprot.
 
@@ -44,7 +84,7 @@ Differential protein expression analysis was performed between each pair of *cKO
 
 Gene ontology (GO) enrichment analyses were performed to assess whether known biological processes or functions were over-represented in the set of differentially expressed proteins, subsetted by direction of the change. A hypergeometric distribution (equivalent to one-sided Fisher’s exact test) was implemented using *enrichGO*, with the set of all proteins quantified in the specific experiment acting as background, and *org.Mm.eg.db* as the mouse GO (biological process, molecular function and cellular compartment) database (2026-01). Terms with adjusted p-values < 0.05 (BH correction) were considered significant.
 
-To be able to compare datasets from mouse and human origin, either *homologene* or *gprofiler2* were used to translate protein identifiers from the former organism to the latter (ortholog translation). When using *gprofiler2*'s *gorth*, the parameter *mthreshold* was set to infinite to allow one-to-many relationships, which were manually curated later. Additionally, if a mouse protein was not assigned to a human ortholog, it was searched manually or removed if none was found.
+To be able to compare datasets from mouse and human origin, *gorth* was used to translate protein identifiers from the former organism to the latter. The parameter *mthreshold* was set to infinite to allow one-to-many relationships, which were manually curated later. Additionally, if a mouse protein was not assigned to a human ortholog, it was searched manually or removed if none was found. In other instances, *homologene* or *convert_orthologs* were used for the translation, applying the same logic.
 
 
 #### CTLH size exclusion analysis
@@ -55,12 +95,14 @@ This analysis includes the following scripts:
 
 First, since replicates from blood reticulocytes (mouse), N2A (mouse) and HEK (human) cells were all run in the same TMT experiment and searched against a mouse database, only those peptides common between the two species were considered for the analysis. To assess this, first the sequences of all the proteins belonging to the CTLH complex (Gid4, Mkln1, Wdr26, Ypel5, Armc8, Gid8, Ranbp9, Ranbp10, Rmnd5a, Maea and Ube2h), for both human and mouse, were cleaved in silico using *cleave*, indicating trypsin as the digestion enzyme and allowing up to two missed cleavage sites. The overlapping peptides between the two species were further used.
 
-For all PSMs corresponding to a TMT-labeled peptide, intensities were extracted from the corresponding MS2 scans. The PSM table generated as Philosopher output file was filtered for quantitation quality: minimum peptide probability was set to 0.9, precursor ion purity ≥ 50%, minimum MS1 intensity 0.05%, and summed MS2 intensity ≥ 5%. PSMs mapping to common contaminants were excluded. Lastly, PSMs were aggregated to peptides by summing the corresponding intensities. This was achieved with *tmt_integrator*, with default parameters.
+For all PSMs corresponding to a TMT-labeled peptide, intensities were extracted from the corresponding MS2 scans. The PSM table generated as Philosopher output file was filtered for quantitation quality: minimum peptide probability was set to 0.9, precursor ion purity ≥ 50%, minimum MS1 intensity 0.05%, and summed MS2 intensity ≥ 5%. PSMs mapping to common contaminants were excluded. Lastly, PSMs were aggregated to peptides by summing the corresponding intensities. This was achieved with *tmt_integrator()*, with default parameters.
 
-For the CTLH size exclusion analysis, only those peptides found to be common between human and mouse were used for protein assembly, and their intensities summed for protein quantification.  To account for sample loading biases, normalization factors for each channel were derived exclusively from two 'core' CTLH proteins: ARMC8 and GID8. For each channel/sample, the summed intensities of these proteins were calculated and converted into scaling factors relative to the channel with the highest total signal. These factors were then applied to rescale the rest of the CTLH components. 
+For the CTLH size exclusion analysis, only those peptides found to be common between human and mouse were used for protein assembly, and their intensities summed for protein quantification. To account for sample loading biases, normalization factors for each channel were derived exclusively from two 'core' CTLH proteins: ARMC8 and GID8. For each channel/sample, the summed intensities of these proteins were calculated and converted into scaling factors relative to the channel with the highest total signal. These factors were then applied to rescale the rest of the CTLH components. 
 
 
 #### Add backs, including Ypel5 mutants
+
+'Add back' refers to the in vitro reconstitution of CTLH ubiquitination.
 
 This analysis includes the following scripts:
   * [ube2h_add_back](R/ube2h_add_back.R)
@@ -70,21 +112,31 @@ This analysis includes the following scripts:
   * [add_back_overlap](R/add_back_overlap.R)- Fig. 4C and supp. figs. 7B, 7D and 7E
   * [ypel5_mutants_add_back](R/ypel5_mutants_add_back.R) - Fig. 4H and supp. fig. 8G, 8H, 8I
 
-Raw data was filtered based on missing value presence to remove (list-wise deletion) low quality proteins, normalized by group using quantiles, and fed to the limma framework (see above 3.4.3) for differential expression analysis. Each CTLH complex (MKLN1, WDR26 and WDR26/YPEL5) was compared against the no complex group. Differentially expressed proteins with an adjusted p-value < 0.05 (BH correction) and fold change (log2FC) > 0, and fed again to limma for comparisons against MKLN1. Again, proteins with an adjusted p-value < 0.05 were deemed significant.
+Proteins quantified were filtered based on missing value presence to remove (list-wise deletion) low quality proteins, normalized by group using quantiles, and fed to the limma framework (see above in [the analysis of sorted reticulocytes](#tmt-analysis-of-sorted-blood-reticulocytes) section) for differential expression analysis. Each CTLH complex (MKLN1, WDR26 and WDR26/YPEL5) was compared against the no complex group. Differentially expressed proteins with an adjusted p-value < 0.05 (BH correction) and fold change (log2FC) > 0, and fed again to limma to compare the WDR26/YPEL5 complex against either the MKLN1 or WDR26 complexes. Again, proteins with an adjusted p-value < 0.05 were deemed significant.
 
-Principal component analysis (PCA) was performed using prcomp and plotted with *fviz_pca_ind*. Hierarchical clustering conducted on Fig. 4C and figs. S7E, S8G and S19E relied on the Euclidean distance (*dist*) and the complete method (*hclust*), and the number of clusters were chosen based on a combination of the silhouette method (*fviz_nbclust*, *method = 'silhouette'*) and biological insight.
+Principal component analysis (PCA) was performed using *prcomp* and plotted with *fviz_pca_ind*. Hierarchical clustering conducted on Fig. 4C and figs. S7E, S8G and S8I relied on the Euclidean distance (*dist*) and the complete method (*hclust*), and the number of clusters were chosen based on a combination of the silhouette method (*fviz_nbclust*, *method = 'silhouette'*) and biological insight.
 
+#### Crosslinking-IP of CTLH complexes
+
+This analysis includes the following scripts:
+  * [ypel5_xlms](R/ypel5_xlms.R)
+  * [overlap_tmt_xl_addback](R/overlap_tmt_xl_addback.R) - Fig. 5A
+  
+The protein intensity matrix was filtered so that only proteins with at least 70% of observed values across all samples were retained for downstream analysis. Afterwards, intensities were normalized to the bait protein (Gid8) by dividing them by the bait intensity. Lastly, both differential protein expression and GO enrichment analyses were performed as indicated before (see [TMT analysis of sorted blood reticulocytes](#tmt-analysis-of-sorted-blood-reticulocytes))
 
 #### Extra and supplementary figures
 
 Code for making main and supplementary figures not listed above can be found in the following scripts:
   * Figure 1A: [UPS_induction_erys_human_mouse](R/UPS_induction_erys_human_mouse.R)
   * Figures 2F and 2G: [sc_rnaseq_extra_figs](R/sc_rnaseq_extra_figs.R)
-  * Figure 5A: [ypel5_xlms](R/ypel5_xlms.R) and [overlap_tmt_xl_addback](R/overlap_tmt_xl_addback.R)
   * Supp. figure 2I: [larp_argonaute_heatmap](R/argonaute_heatmap.R)
   * Supp. figures 9A and 9B: [overlap_ube2o](R/overlap_ube2o.R)
   * Supp. figure 9C: [spermatogenesis_barplot](R/spermatogenesis_barplot.R)
 
+
+### Figure preparation
+
+Some figures presented in the manuscript may differ in appearance from those generated directly by the analysis scripts. These figures were further refined using Adobe Illustrator for aesthetic and formatting purposes only (e.g., layout, typography, and colour adjustments). These modifications were strictly cosmetic and did not alter the underlying data, results, or scientific information conveyed by the figures.
 
 ### References
 
