@@ -361,10 +361,28 @@ tocor <- df_cor %>%
 #        height = 5, 
 #        width = 6)
 
+## Export source data ----
+
+# write.table(tocor, 
+#             "data/source_data_figures/data_fig3f.txt", 
+#             sep = "\t",
+#             quote = FALSE, 
+#             col.names = TRUE, 
+#             row.names = FALSE)
 
 # Venn diagram w/ Ypel5 EpoR ----
 
-list_ov_ypel5s <- list("Ypel5 EpoR-Cre" = cor_ypel5_epor$gene_symbol[which((cor_ypel5_epor$logFC_ypel5_epor > 0) & (cor_ypel5_epor$adj.p.val_ypel5_epor < 0.05))],
+df_ypel5_epor <- readRDS("data/results/Ypel5_EpoR_PQ.rds") %>% 
+  dplyr::select(Protein.IDs,
+                gene_symbol,
+                `Ypel5_epor_ko-Ypel5_epor_wt_logFC`,
+                `Ypel5_epor_ko-Ypel5_epor_wt_P.Value`,
+                `Ypel5_epor_ko-Ypel5_epor_wt_adj.P.Val`) %>% 
+  dplyr::rename(logFC_ypel5_epor = `Ypel5_epor_ko-Ypel5_epor_wt_logFC`,
+                p.val_ypel5_epor = `Ypel5_epor_ko-Ypel5_epor_wt_P.Value`,
+                adj.p.val_ypel5_epor = `Ypel5_epor_ko-Ypel5_epor_wt_adj.P.Val`)
+
+list_ov_ypel5s <- list("Ypel5 EpoR-Cre" = df_ypel5_epor$gene_symbol[which((df_ypel5_epor$logFC_ypel5_epor > 0) & (df_ypel5_epor$adj.p.val_ypel5_epor < 0.05))],
                        "Ypel5 Vav1-Cre" = res_limma$gene_symbol[which((res_limma$logFC > 0) & (res_limma$adj.P.Val < 0.05))])
 
 
@@ -377,3 +395,17 @@ list_ov_ypel5s <- list("Ypel5 EpoR-Cre" = cor_ypel5_epor$gene_symbol[which((cor_
 #        plot = fig_ov_ypel5s,
 #        width = 9,
 #        height = 9)
+
+# Export source data ----
+
+# df_exp <- tibble(
+#   symbol = unique(unlist(list_ov_ypel5s))) %>%
+#   mutate(Ypel5_epor = symbol %in% list_ov_ypel5s$`Ypel5 EpoR-Cre`,
+#          Ypel5_vav1 = symbol %in% list_ov_ypel5s$`Ypel5 Vav1-Cre`)
+# 
+# write.table(df_exp, 
+#             "data/source_data_figures/data_ext_fig6c.txt", 
+#             sep = "\t",
+#             quote = FALSE, 
+#             col.names = TRUE, 
+#             row.names = FALSE)

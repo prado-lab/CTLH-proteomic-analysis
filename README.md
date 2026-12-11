@@ -28,13 +28,13 @@ Extra functions used for handling proteomic data were developed in-house and can
 
 This analysis includes the following scripts:
 
-  * [ube2h_maea_vav1](R/ube2h_maea_vav1.R) - Figs. 1C, E and supp. fig. 2F
+  * [ube2h_maea_vav1](R/ube2h_maea_vav1.R) - Figs. 1C, 1E and supp. fig. 2F
   * [ube2h_epor](R/ube2h_epor.R) - Supp. fig. 2G
   * [maea_epor](R/maea_epor.R)
   * [overlap_vav1_epor](R/overlap_vav1_epor.R)
   * [rna_granule_heatmap](R/rna_granule_heatmap.R) - Fig. 1F
   * [dotplot_enrichment](R/dotplot_enrichment.R) - Fig. 1D
-  * [ypel5_vav1.R](R/ypel5_vav1.R) - Fig. 3D, F and supp. fig. 6C
+  * [ypel5_vav1.R](R/ypel5_vav1.R) - Fig. 3D, 3F and supp. fig. 6C
   * [ypel5_epor](R/ypel5_epor.R) - Supp. fig. 6A
   * [gid_complex_heatmap](R/gid_complex_heatmap.R) - Fig. 3C
 
@@ -67,8 +67,8 @@ This analysis includes the following scripts:
   * [ypel5_add_back](R/ypel5_add_back.R) - Fig. 4B
   * [hek_add_back](R/hek_add_back.R)
   * [u2os_add_back](R/u2os_add_back.R)
-  * [add_back_overlap](R/add_back_overlap.R)- Fig. 4C and supp. figs. 7B, D and E
-  * [ypel5_mutants_add_back](R/ypel5_mutants_add_back.R) - Fig. 4H and supp. fig. 8G
+  * [add_back_overlap](R/add_back_overlap.R)- Fig. 4C and supp. figs. 7B, 7D and 7E
+  * [ypel5_mutants_add_back](R/ypel5_mutants_add_back.R) - Fig. 4H and supp. fig. 8G, 8H, 8I
 
 Raw data was filtered based on missing value presence to remove (list-wise deletion) low quality proteins, normalized by group using quantiles, and fed to the limma framework (see above 3.4.3) for differential expression analysis. Each CTLH complex (MKLN1, WDR26 and WDR26/YPEL5) was compared against the no complex group. Differentially expressed proteins with an adjusted p-value < 0.05 (BH correction) and fold change (log2FC) > 0, and fed again to limma for comparisons against MKLN1. Again, proteins with an adjusted p-value < 0.05 were deemed significant.
 
@@ -79,10 +79,10 @@ Principal component analysis (PCA) was performed using prcomp and plotted with *
 
 Code for making main and supplementary figures not listed above can be found in the following scripts:
   * Figure 1A: [UPS_induction_erys_human_mouse](R/UPS_induction_erys_human_mouse.R)
-  * Figures 2F and G: [sc_rnaseq_extra_figs](R/sc_rnaseq_extra_figs.R)
+  * Figures 2F and 2G: [sc_rnaseq_extra_figs](R/sc_rnaseq_extra_figs.R)
   * Figure 5A: [ypel5_xlms](R/ypel5_xlms.R) and [overlap_tmt_xl_addback](R/overlap_tmt_xl_addback.R)
-  * Supp. figure 2I: [larp_argonaute_heatmap](R/larp_argonaute_heatmap.R)
-  * Supp. figures 9A and B: [overlap_ube2o](R/overlap_ube2o.R)
+  * Supp. figure 2I: [larp_argonaute_heatmap](R/argonaute_heatmap.R)
+  * Supp. figures 9A and 9B: [overlap_ube2o](R/overlap_ube2o.R)
   * Supp. figure 9C: [spermatogenesis_barplot](R/spermatogenesis_barplot.R)
 
 

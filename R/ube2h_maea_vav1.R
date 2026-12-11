@@ -175,7 +175,8 @@ toplot <- res_limma %>%
     ggplot2::geom_hline(yintercept = -log10(0.05), 
                         col = "gray", 
                         linetype = 'dashed') +
-    ggplot2::geom_point(data = toplot[toplot$dir != "SG",], ggplot2::aes(color = dir)) +
+    ggplot2::geom_point(data = toplot[toplot$dir != "SG",], 
+                        ggplot2::aes(color = dir)) +
     ggplot2::geom_point(data = toplot[toplot$dir == "SG",], 
                         fill = "#E3FF00",
                         pch = 21) +
@@ -279,6 +280,14 @@ tocor <- cor_maea %>%
 #        width = 11,
 #        height = 9)
 
+## Export source data ----
+
+# write.table(tocor, 
+#             "data/source_data_figures/data_fig1e.txt", 
+#             sep = "\t",
+#             quote = FALSE, 
+#             col.names = TRUE, 
+#             row.names = FALSE)
 
 
 # GO enrichment ----

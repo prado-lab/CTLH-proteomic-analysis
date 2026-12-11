@@ -72,6 +72,21 @@ list_ov_50 <- list(ube2h = ube2h$gene_symbol[ube2h$fc == "all"],
 #        width = 5,
 #        height = 4)
 
+### Export source data ----
+
+# df_exp <- tibble(
+#   gene_symbol = unique(unlist(list_ov_50))
+# ) %>%
+#   mutate(ube2h = gene_symbol %in% list_ov_50$ube2h,
+#          ypel5 = gene_symbol %in% list_ov_50$ypel5)
+# 
+# write.table(df_exp, 
+#             "data/source_data_figures/data_ext_fig7b_venn.txt", 
+#             sep = "\t",
+#             quote = FALSE, 
+#             col.names = TRUE, 
+#             row.names = FALSE)
+
 
 ## GO enrichment ----
 
@@ -109,6 +124,18 @@ to_exp <- list(CC = ego_cc@result,
                BP = ego_bp@result)
 
 # openxlsx::write.xlsx(to_exp, "data/results/ypel5_ube2h_addback_enrich_50.xlsx")
+
+### Export source data ----
+
+# to_exp_collapsed <- bind_rows(to_exp, .id = "ontology") %>% 
+#   filter(p.adjust < 0.05)
+# 
+# write.table(to_exp_collapsed, 
+#             "data/source_data_figures/data_ext_fig7b_go.txt", 
+#             sep = "\t",
+#             quote = FALSE, 
+#             col.names = TRUE, 
+#             row.names = FALSE)
 
 
 ## Heatmap ----
@@ -379,6 +406,23 @@ ov_all <- list(Ube2h = ube2h$gene_symbol[ube2h$`Wdr26_ypel5-Mkln1_logFC` > 0.585
 #        plot = figs7d,
 #        width = 6,
 #        height = 6)
+
+### Export source data ----
+
+# df_exp_4venn <- tibble(
+#   gene_symbol = unique(unlist(ov_all))
+# ) %>%
+#   mutate(Ube2h = gene_symbol %in% ov_all$Ube2h,
+#          Ypel5 = gene_symbol %in% ov_all$Ypel5,
+#          `HEK cells` = gene_symbol %in% ov_all$`HEK cells`,
+#          `U2OS cells` = gene_symbol %in% ov_all$`U2OS cells`)
+# 
+# write.table(df_exp_4venn, 
+#             "data/source_data_figures/data_ext_fig7d.txt", 
+#             sep = "\t",
+#             quote = FALSE, 
+#             col.names = TRUE, 
+#             row.names = FALSE)
 
 
 ## GO enrichment ----
@@ -712,3 +756,11 @@ figs7e
 # dev.off()
 
 
+### Export source data ----
+
+# write.table(df_heat3, 
+#             "data/source_data_figures/data_ext_fig7e.txt", 
+#             sep = "\t",
+#             quote = FALSE, 
+#             col.names = TRUE, 
+#             row.names = FALSE)

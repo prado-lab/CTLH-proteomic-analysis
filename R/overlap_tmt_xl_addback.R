@@ -81,3 +81,12 @@ df_upset <- tibble(
 #        plot = fig5a,
 #        width = 9,
 #        height = 5)
+
+# Export source data ----
+
+# write.table(df_upset, 
+#             "data/source_data_figures/data_fig5a.txt", 
+#             sep = "\t",
+#             quote = FALSE, 
+#             col.names = TRUE, 
+#             row.names = FALSE)

@@ -183,3 +183,12 @@ Heatmap(df_heat,
 
 
 # dev.off()
+
+# Export source data ----
+
+# write.table(df_heat_ordered, 
+#             "data/source_data_figures/data_fig1f.txt", 
+#             sep = "\t",
+#             quote = FALSE, 
+#             col.names = TRUE, 
+#             row.names = FALSE)

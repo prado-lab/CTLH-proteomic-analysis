@@ -123,3 +123,12 @@ go_all_df_plot <- go_all_df %>%
 #        width = 10.5,
 #        height = 6.5)
 
+
+# Export source data ----
+
+# write.table(go_all_df_plot, 
+#             "data/source_data_figures/data_fig1d.txt", 
+#             sep = "\t",
+#             quote = FALSE, 
+#             col.names = TRUE, 
+#             row.names = FALSE)

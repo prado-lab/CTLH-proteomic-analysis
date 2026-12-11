@@ -132,3 +132,12 @@ heatm_sec <- Heatmap(mat_heat,
 # svg("paper_figures/Fig3A_heatmap_sec.svg", width = 5.5, height = 4.5)
 heatm_sec
 # dev.off()
+
+# Export source data ----
+
+# write.table(df_heat, 
+#             "data/source_data_figures/data_fig3a.txt", 
+#             sep = "\t",
+#             quote = FALSE, 
+#             col.names = TRUE, 
+#             row.names = FALSE)

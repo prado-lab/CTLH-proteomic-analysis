@@ -90,3 +90,12 @@ col_fun = circlize::colorRamp2(c(-1, 0, 1), c("#3B4992FF", "white", "#BB0021FF")
 figs2i
 
 # dev.off()
+
+# Export source data ----
+
+# write.table(arg_df, 
+#             "data/source_data_figures/data_ext_fig2i.txt", 
+#             sep = "\t",
+#             quote = FALSE, 
+#             col.names = TRUE, 
+#             row.names = FALSE)

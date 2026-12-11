@@ -179,6 +179,19 @@ PCAtools::screeplot(p, axisLabSize = 10, titleLabSize = 12,
 #        height = 7)
 
 
+# Export source data PCA
+
+# df_exp <- df_pca %>% 
+#   mutate(symbol = rownames(.), .before = 1)
+# 
+# write.table(df_exp, 
+#             "data/source_data_figures/data_fig4h.txt", 
+#             sep = "\t",
+#             quote = FALSE, 
+#             col.names = TRUE, 
+#             row.names = FALSE)
+
+
 # Dendrogram
 
 x <- t(as.matrix(df_pca))
@@ -206,7 +219,7 @@ dend <- hc %>%
   set("branches_k_color", k = 3, value = dend_colors) %>% 
   set("branches_lwd", 2)
 
-# svg("paper_figures/FigS8X_yepl5_addback_mut_dendrogram.svg", width = 5, height = 5)
+# svg("paper_figures/FigS8G_yepl5_addback_mut_dendrogram.svg", width = 5, height = 5)
 
 par(mar = c(2.5, .5, 1.5, 12))  # bottom, left, top, right
 
@@ -221,6 +234,20 @@ rect.dendrogram(dend,
                 lwd = 1.5)
 
 # dev.off()
+
+
+# Export source data dendrogram
+
+# df_exp_dend <- x_scaled %>%
+#   as.data.frame() %>% 
+#   mutate(samples = rownames(.), .before = 1)
+# 
+# write.table(df_exp_dend,
+#             "data/source_data_figures/data_ext_fig8g.txt",
+#             sep = "\t",
+#             quote = FALSE,
+#             col.names = TRUE,
+#             row.names = FALSE)
 
 
 # Inference vs MKLN1 ----
@@ -289,6 +316,26 @@ ov_d_i <- list("WDR26-YPEL5 WT" = df_limma2$`Wdr26_ypel5-Mkln1`$gene_symbol[(df_
 #        plot = fig_ov_ypel5_mut,
 #        width = 7,
 #        height = 7)
+
+
+## Export source data ----
+
+# df_exp_venn <- tibble(
+#   gene_symbol = unique(unlist(ov_d_i))
+# ) %>%
+#   mutate(
+#     `WDR26-YPEL5 WT` = gene_symbol %in% ov_d_i$`WDR26-YPEL5 WT`,
+#     `WDR26-YPEL5 D` = gene_symbol %in% ov_d_i$`WDR26-YPEL5 D`,
+#     `WDR26-YPEL5 I` = gene_symbol %in% ov_d_i$`WDR26-YPEL5 I`
+#   ) 
+ 
+# write.table(df_exp_venn, 
+#             "data/source_data_figures/data_ext_fig8h.txt", 
+#             sep = "\t",
+#             quote = FALSE, 
+#             col.names = TRUE, 
+#             row.names = FALSE)
+
 
 # Heatmap mutants ----
 
@@ -405,3 +452,16 @@ col_fun = circlize::colorRamp2(c(-1.5, 0, 1.5), c("#3B4992FF", "white", "#BB0021
 figs8g
 
 # dev.off()
+
+## Export source data ----
+
+# df_exp_heatmap <- mat_heat %>% 
+#   as.data.frame() %>% 
+#   mutate(gene_symbol = rownames(.), .before = 1)
+ 
+# write.table(df_exp_heatmap, 
+#             "data/source_data_figures/data_ext_fig8i.txt", 
+#             sep = "\t",
+#             quote = FALSE, 
+#             col.names = TRUE, 
+#             row.names = FALSE)

@@ -112,3 +112,15 @@ Heatmap(as.matrix(df_heat),
 
 
 # dev.off()
+
+# Export source data ----
+
+# df_exp <- df_heat %>% 
+#   mutate(symbol = rownames(.), .before = 1)
+# 
+# write.table(df_exp, 
+#             "data/source_data_figures/data_fig3c.txt", 
+#             sep = "\t",
+#             quote = FALSE, 
+#             col.names = TRUE, 
+#             row.names = FALSE)

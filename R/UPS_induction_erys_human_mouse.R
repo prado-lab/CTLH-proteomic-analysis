@@ -204,3 +204,18 @@ figa1 <- plot_df %>%
 #        figa1,
 #        height = 8,
 #        width = 11)
+
+
+# Export source data ----
+
+df_exp <- plot_df %>%
+  filter(branch2 == "Ubiquitin Proteasome System") %>% 
+  select(input_gene, hsa, mm, gene_name, branch, class) %>% 
+  filter(mm > 0 & hsa > 0)
+
+# write.table(df_exp, 
+#             "data/source_data_figures/data_fig1a.txt", 
+#             sep = "\t",
+#             quote = FALSE, 
+#             col.names = TRUE, 
+#             row.names = FALSE)
