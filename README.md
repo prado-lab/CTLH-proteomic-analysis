@@ -40,17 +40,13 @@ This project uses [`renv`](https://rstudio.github.io/renv/) to manage R package 
 
 3. Open the `.Rproj` file in RStudio.
 
-4. Install `renv` if necessary:
-
-   ```r
-   install.packages("renv")
-   ```
-
-5. Restore the project dependencies using the versions specified in `renv.lock`:
+4. Restore the project dependencies. On opening the project, `renv` installs the version it needs automatically; do not install `renv` yourself inside the project. Then run:
 
    ```r
    renv::restore()
    ```
+
+   If the restore stops on a few packages (for example GOSemSim or UniProt.ws), run `renv::restore()` again: packages they depend on may not have been installed yet on the first run.
 
    About 20 packages are downloaded from GitHub at fixed commits. If the restore stops with a GitHub rate-limit error, create a personal access token (no scopes needed) and set it before restoring, e.g. `Sys.setenv(GITHUB_PAT = "<your token>")`.
 
