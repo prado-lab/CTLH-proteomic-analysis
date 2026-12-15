@@ -42,7 +42,8 @@ df_common_pep <- readRDS("data/results/common_peptides.rds") # from in silico di
 df <- tmt_integrator(psm,
                      anno,
                      org = "mouse",
-                     tmt = "tmtpro")
+                     tmt = "tmtpro",
+                     fp_version = "23")
 
 
 # Filter for common peptides ----
