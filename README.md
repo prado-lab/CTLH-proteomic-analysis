@@ -22,7 +22,8 @@ This repository contains all the data and related scripts for the [paper]().
 
 #### Requirements
 
-* R (version 4.6.0 or later recommended)
+* R 4.6.x (the lockfile targets R 4.6.0 and Bioconductor 3.23; R 4.7 pairs with a newer Bioconductor release and will not restore the same versions)
+* Build tools for compiling R packages from source, because some packages are installed from GitHub at exact commits: [Rtools 4.6](https://cran.r-project.org/bin/windows/Rtools/) on Windows, the Xcode command-line tools (`xcode-select --install`) on macOS, or `build-essential` plus a Fortran compiler on Linux
 * RStudio (recommended, but not required)
 * Git (recommended for working with the repository)
 
@@ -51,9 +52,13 @@ This project uses [`renv`](https://rstudio.github.io/renv/) to manage R package 
    renv::restore()
    ```
 
+   About 20 packages are downloaded from GitHub at fixed commits. If the restore stops with a GitHub rate-limit error, create a personal access token (no scopes needed) and set it before restoring, e.g. `Sys.setenv(GITHUB_PAT = "<your token>")`.
+
 6. Once installation is complete, run the analysis scripts.
 
 **Note:** Please do not modify `renv.lock` unless you intend to update the project's dependencies.
+
+**About the pinned versions:** `auxprot` is pinned to commit [`66c25c4`](https://github.com/patmartinezb/auxprot/commit/66c25c4e5627a893984bfd5d5b010c071f6e7bfd) (11 Dec 2026). A few Bioconductor packages used in the analysis were development or earlier patch versions that the Bioconductor 3.23 repository no longer serves, so they are installed from Bioconductor's GitHub mirror (`github.com/bioc`) at the exact commit of that version.
 
 
 ### Data
