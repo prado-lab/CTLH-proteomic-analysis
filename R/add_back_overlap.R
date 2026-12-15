@@ -319,6 +319,18 @@ fig4c
 
 # dev.off()
 
+### Export source data ----
+
+# to_exp <- df_heat_both %>% 
+#   as.data.frame() %>% 
+#   mutate(gene_symbol = rownames(.), .before = 1)
+# 
+# write.table(to_exp,
+#             "data/source_data_figures/data_fig4c.txt",
+#             sep = "\t",
+#             quote = FALSE,
+#             col.names = TRUE,
+#             row.names = FALSE)
 
 
 # With Retics and HEK ----
